@@ -1,20 +1,30 @@
-pipeline { agent { docker { image 'node:16-alpine' } }
 
-stages {
-    stage('Build') {
-        steps {
-            sh 'node --version'
-            sh 'npm --version'
+pipeline {
+    agent {
+        docker {
+            image 'node:22-alpine'
         }
     }
 
-    stage('Check Workspace') {
-        steps {
-            sh 'pwd'
-            sh 'ls -la'
+    stages {
+        stage('Check Node') {
+            steps {
+                sh 'node --version'
+                sh 'npm --version'
+            }
+        }
+
+        stage('Check Workspace') {
+            steps {
+                sh 'pwd'
+                sh 'ls -la'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Docker-based Jenkins pipeline is working!'
+            }
         }
     }
-}
-
-
 }
