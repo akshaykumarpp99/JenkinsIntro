@@ -24,7 +24,15 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Docker-based Jenkins pipeline is working!'
+                sh 'echo Node container is running...'
+                sh 'sleep 60'
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline execution completed!'
         }
     }
 }
