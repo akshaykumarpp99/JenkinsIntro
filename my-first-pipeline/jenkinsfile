@@ -2,7 +2,7 @@ pipeline {
     agent {
         docker {
             image 'node:16-alpine'
-            args '-v "%WORKSPACE%:/workspace" -w /workspace'
+            args '-v "//c/ProgramData/Jenkins/.jenkins/workspace/my-first-pipeline:/workspace" -w /workspace'
         }
     }
 
